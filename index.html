@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>&#28369;&#22369;&#28798;&#23475;&#38142;&#20154;&#24037;&#26234;&#33021;&#35782;&#21035;&#19982;&#39044;&#27979;&#24179;&#21488;</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="screen">
+    <div class="screen__glow"></div>
+    <header class="topbar panel panel--header">
+      <nav class="nav-tabs">
+        <button class="nav-tabs__item is-active" data-page="overview">&#24635;&#35272;&#39318;&#39029;</button>
+        <button class="nav-tabs__item" data-page="seismic">&#22320;&#38663;&#21160;&#30417;&#27979;</button>
+        <button class="nav-tabs__item" data-page="simulation">&#27169;&#25311;&#25512;&#28436;</button>
+      </nav>
+      <h1 class="topbar__title">&#28369;&#22369;&#28798;&#23475;&#38142;&#20154;&#24037;&#26234;&#33021;&#35782;&#21035;&#19982;&#39044;&#27979;&#24179;&#21488;</h1>
+      <nav class="nav-tabs nav-tabs--right">
+        <button class="nav-tabs__item" data-page="assessment">&#39118;&#38505;&#35780;&#20272;</button>
+        <button class="nav-tabs__item" data-page="response">&#24212;&#24613;&#32852;&#21160;</button>
+        <button class="nav-tabs__item" data-page="showcase">&#25104;&#26524;&#23637;&#31034;</button>
+      </nav>
+    </header>
+
+    <div class="page-stack">
+      <section class="page is-active" data-page-panel="overview">
+        <main class="dashboard">
+          <section class="column column--left">
+            <article class="panel">
+              <div class="panel__title">&#22320;&#38663;&#21160;&#20449;&#21495;&#30417;&#27979;&#27010;&#35272;</div>
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>&#21488;&#31449;&#28857;&#20301;</th>
+                    <th>&#26368;&#36817;10&#20998;&#38047;&#24322;&#24120;</th>
+                    <th>PGA</th>
+                  </tr>
+                </thead>
+                <tbody id="signal-table"></tbody>
+              </table>
+            </article>
+
+            <article class="panel">
+              <div class="panel__title">&#23454;&#26102;&#22320;&#38663;&#27874;&#30417;&#27979;</div>
+              <div class="seismic-monitor">
+                <canvas id="wave-canvas" width="320" height="170" aria-label="&#27169;&#25311;&#22320;&#38663;&#27874;&#30417;&#27979;"></canvas>
+                <div class="seismic-stats">
+                  <div class="seismic-stats__item">
+                    <span class="seismic-stats__label">PGA</span>
+                    <strong class="seismic-stats__value" id="stat-pga">0.012 g</strong>
+                  </div>
+                  <div class="seismic-stats__item">
+                    <span class="seismic-stats__label">&#20027;&#39057;</span>
+                    <strong class="seismic-stats__value" id="stat-freq">3.8 Hz</strong>
+                  </div>
+                  <div class="seismic-stats__item">
+                    <span class="seismic-stats__label">&#33021;&#37327;&#25351;&#25968;</span>
+                    <strong class="seismic-stats__value" id="stat-energy">21</strong>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel panel--metric">
+              <div class="panel__title">&#30417;&#27979;&#26680;&#24515;&#25351;&#26631;</div>
+              <div class="metric-row">
+                <div>
+                  <div class="metric-value">128</div>
+                  <div class="metric-label">&#22320;&#38663;&#21160;&#21488;&#31449;</div>
+                </div>
+                <div>
+                  <div class="metric-value">24</div>
+                  <div class="metric-label">&#22312;&#32447;&#39044;&#35686;&#27169;&#22411;</div>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel panel--image">
+              <div class="panel__title">&#30417;&#27979;&#27874;&#24418;&#26679;&#22270;</div>
+              <div class="monitor-image">
+                <img src="3acb18bb36ad0e0f86a54f219bdd677e.jpg" alt="&#22320;&#38663;&#21160;&#27874;&#24418;&#26679;&#22270;">
+              </div>
+            </article>
+          </section>
+
+          <section class="center">
+            <article class="hero panel panel--hero panel--monitor">
+              <div class="monitor-stage">
+                <div class="monitor-stage__header">
+                  <div>
+                    <span class="meta-label">&#20027;&#23631;&#30417;&#27979;&#31995;&#32479;</span>
+                    <strong class="meta-value meta-value--ok">geo-hazard.com</strong>
+                  </div>
+                  <div>
+                    <span class="meta-label">&#25968;&#25454;&#21047;&#26032;&#26102;&#38388;</span>
+                    <strong class="meta-value" id="clock"></strong>
+                  </div>
+                  <a class="panel-link" href="https://geo-hazard.com" target="_blank" rel="noopener noreferrer">&#26032;&#31383;&#21475;&#25171;&#24320;</a>
+                </div>
+                <div class="monitor-stage__body">
+                  <img class="hero-screen-image" src="img.png" alt="geo-hazard.com &#20027;&#39029;&#30417;&#27979;&#22823;&#23631;&#25130;&#22270;">
+                  <div class="hero-screen-badge">geo-hazard.com &#20027;&#39029;&#23637;&#31034;</div>
+                </div>
+              </div>
+            </article>
+
+            <section class="center-grid">
+              <article class="panel">
+                <div class="panel__title">&#22320;&#38663;&#21160;&#39044;&#35686;&#31561;&#32423;</div>
+                <div class="mini-bars" id="warn-bars"></div>
+              </article>
+
+              <article class="panel">
+                <div class="panel__title">&#22320;&#38663;&#21160;&#24433;&#21709;&#20851;&#32852;</div>
+                <div class="mini-bars mini-bars--horizontal" id="impact-bars"></div>
+              </article>
+
+              <article class="panel">
+                <div class="panel__title">&#28369;&#22369;&#27169;&#25311;&#25509;&#20837;</div>
+                <div class="capability-card">
+                  <div class="capability-card__name">FlowSim2D</div>
+                  <div class="capability-card__desc">&#29992;&#20110;&#28369;&#22369;&#19982;&#30862;&#23633;&#27969;&#36807;&#31243;&#27169;&#25311;&#65292;&#21487;&#19982;&#22320;&#38663;&#21160;&#30417;&#27979;&#25968;&#25454;&#32852;&#21160;&#21028;&#26029;&#28798;&#23475;&#38142;&#28336;&#21270;&#12290;</div>
+                  <a class="panel-link" href="https://zkx9218-arch.github.io/Flowsim2D" target="_blank" rel="noopener noreferrer">&#25171;&#24320; FlowSim2D</a>
+                </div>
+              </article>
+
+              <article class="panel">
+                <div class="panel__title">&#24320;&#21457;&#32773;&#20027;&#39029;</div>
+                <div class="capability-card">
+                  <div class="capability-card__name">&#24352;&#26607;&#37995;</div>
+                  <div class="capability-card__desc">&#23637;&#31034;&#20010;&#20154;&#31616;&#20171;&#12289;&#30740;&#31350;&#32463;&#21382;&#19982; FlowSim2D &#30456;&#20851;&#24320;&#21457;&#32972;&#26223;&#12290;</div>
+                  <a class="panel-link" href="https://zkx9218-arch.github.io" target="_blank" rel="noopener noreferrer">&#35775;&#38382;&#20027;&#39029;</a>
+                </div>
+              </article>
+
+              <article class="panel panel--wide">
+                <div class="panel__title">&#22320;&#38663;&#35201;&#32032;&#39537;&#21160;&#30340;&#28798;&#23475;&#38142;&#39118;&#38505;&#35780;&#20272;</div>
+                <div class="risk-list" id="risk-list"></div>
+              </article>
+            </section>
+          </section>
+
+          <section class="column column--right">
+            <article class="panel">
+              <div class="panel__title">&#21488;&#31449;&#20998;&#24067;&#29366;&#24577;</div>
+              <div class="status-orbits">
+                <div class="status-orbits__ring status-orbits__ring--1"></div>
+                <div class="status-orbits__ring status-orbits__ring--2"></div>
+                <div class="status-orbits__center">&#22312;&#32447;</div>
+                <div class="status-orbits__dot status-orbits__dot--a"></div>
+                <div class="status-orbits__dot status-orbits__dot--b"></div>
+                <div class="status-orbits__dot status-orbits__dot--c"></div>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel__title">&#36895;&#25253;&#25351;&#26631;</div>
+              <div class="quick-metrics">
+                <div class="quick-metrics__item">
+                  <span class="quick-metrics__label">&#26368;&#22823;&#25391;&#24133;</span>
+                  <strong class="quick-metrics__value" id="quick-amp">0.81</strong>
+                </div>
+                <div class="quick-metrics__item">
+                  <span class="quick-metrics__label">&#24322;&#24120;&#20107;&#20214;</span>
+                  <strong class="quick-metrics__value" id="quick-event">03</strong>
+                </div>
+                <div class="quick-metrics__item">
+                  <span class="quick-metrics__label">&#32852;&#21160;&#22369;&#20307;</span>
+                  <strong class="quick-metrics__value">17</strong>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel__title">&#32508;&#21512;&#35780;&#20272;</div>
+              <div class="score-card">
+                <div class="score-card__ring">
+                  <div class="score-card__value">92</div>
+                </div>
+                <div class="score-card__items">
+                  <div>&#22320;&#38663;&#21160;&#35782;&#21035;</div>
+                  <div>&#24322;&#24120;&#20107;&#20214;&#31679;&#36873;</div>
+                  <div>&#28369;&#22369;&#27169;&#25311;&#25512;&#28436;</div>
+                  <div>&#24212;&#24613;&#32852;&#21160;</div>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel__title">&#22806;&#37096;&#31995;&#32479;&#20837;&#21475;</div>
+              <div class="developer-card">
+                <div class="developer-card__name">geo-hazard.com</div>
+                <div class="developer-card__meta">&#20027;&#39029;&#20027;&#23631;&#24050;&#25509;&#20837; img.png &#25130;&#22270;&#23637;&#31034;</div>
+                <div class="developer-card__meta">FlowSim2D &#19982;&#24320;&#21457;&#32773;&#20027;&#39029;&#24050;&#35843;&#25972;&#20026;&#38468;&#23646;&#20837;&#21475;</div>
+                <a class="panel-link" href="https://geo-hazard.com" target="_blank" rel="noopener noreferrer">&#25171;&#24320;&#30417;&#27979;&#31995;&#32479;</a>
+              </div>
+            </article>
+          </section>
+        </main>
+      </section>
+
+      <section class="page" data-page-panel="seismic">
+        <div class="subpage">
+          <div class="subpage__header panel">
+            <div class="subpage__title">&#22320;&#38663;&#21160;&#30417;&#27979;&#39029;</div>
+            <div class="subpage__desc">&#23637;&#31034;&#21488;&#31449;&#22320;&#38663;&#27874;&#12289;&#39044;&#35686;&#38408;&#20540;&#21644;&#20998;&#21306;&#30417;&#27979;&#29366;&#24577;&#12290;</div>
+          </div>
+          <div class="subpage-grid">
+            <article class="panel">
+              <div class="panel__title">&#21488;&#31449;&#27874;&#24418;&#32858;&#21512;</div>
+              <canvas id="wave-canvas-secondary" width="620" height="220" aria-label="&#22320;&#38663;&#27874;&#32858;&#21512;"></canvas>
+            </article>
+            <article class="panel">
+              <div class="panel__title">&#20998;&#21306;&#30417;&#27979;&#28165;&#21333;</div>
+              <div class="info-list">
+                <div class="info-list__item"><span>&#35199;&#21271;&#36793;&#22369;&#24102;</span><strong>&#27491;&#24120;</strong></div>
+                <div class="info-list__item"><span>&#24211;&#23736;&#39640;&#38465;&#22369;&#20307;</span><strong>&#27874;&#21160;</strong></div>
+                <div class="info-list__item"><span>&#20844;&#36335;&#20999;&#22369;&#27573;</span><strong>&#37325;&#28857;&#30417;&#35270;</strong></div>
+                <div class="info-list__item"><span>&#23621;&#27665;&#28857;&#38468;&#36817;</span><strong>&#39044;&#35686;&#20013;</strong></div>
+              </div>
+            </article>
+            <article class="panel">
+              <div class="panel__title">&#30417;&#27979;&#38408;&#20540;&#31574;&#30053;</div>
+              <div class="text-block">&#22522;&#20110; PGA&#12289;&#20027;&#39057;&#24102;&#33021;&#37327;&#19982;&#36830;&#32493;&#24322;&#24120;&#20107;&#20214;&#25968;&#65292;&#33258;&#21160;&#35282;&#21457;&#22369;&#20307;&#21709;&#24212;&#39044;&#35686;&#12290;</div>
+            </article>
+            <article class="panel">
+              <div class="panel__title">&#21488;&#31449;&#23454;&#26102;&#20998;&#24067;</div>
+              <div class="placeholder-card">&#27169;&#25311;&#20840;&#22495;&#21488;&#31449;&#20998;&#24067;&#19982;&#30417;&#27979;&#29366;&#24577;&#28909;&#21147;&#22270;</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-page-panel="simulation">
+        <div class="subpage">
+          <div class="subpage__header panel">
+            <div class="subpage__title">&#27169;&#25311;&#25512;&#28436;&#39029;</div>
+            <div class="subpage__desc">FlowSim2D &#20316;&#20026;&#20851;&#38190;&#25512;&#28436;&#33021;&#21147;&#65292;&#29992;&#20110;&#22320;&#38663;&#21160;&#32876;&#21512;&#28369;&#22369;&#28798;&#23475;&#38142;&#27169;&#25311;&#12290;</div>
+          </div>
+          <div class="subpage-grid">
+            <article class="panel panel--wide">
+              <div class="panel__title">FlowSim2D</div>
+              <div class="embed-card">
+                <div class="embed-card__title">&#28369;&#22369;&#27169;&#25311;&#24179;&#21488;&#25509;&#20837;</div>
+                <div class="embed-card__desc">&#21487;&#29992;&#20110;&#29289;&#28304;&#21306;&#35774;&#23450;&#12289;&#36335;&#24452;&#25512;&#28436;&#12289;&#22570;&#31215;&#33539;&#22260;&#20272;&#35745;&#19982;&#20914;&#20987;&#21147;&#36755;&#20986;&#12290;</div>
+                <a class="panel-link" href="https://zkx9218-arch.github.io/Flowsim2D" target="_blank" rel="noopener noreferrer">&#26032;&#31383;&#21475;&#25171;&#24320; FlowSim2D</a>
+              </div>
+            </article>
+            <article class="panel">
+              <div class="panel__title">&#36755;&#20837;&#26465;&#20214;</div>
+              <div class="info-list">
+                <div class="info-list__item"><span>DEM</span><strong>10 m</strong></div>
+                <div class="info-list__item"><span>&#38477;&#38632;&#22330;</span><strong>2 h</strong></div>
+                <div class="info-list__item"><span>&#22320;&#38663;&#21160;&#21442;&#25968;</span><strong>PGA/PGA Ratio</strong></div>
+              </div>
+            </article>
+            <article class="panel">
+              <div class="panel__title">&#36755;&#20986;&#25104;&#26524;</div>
+              <div class="info-list">
+                <div class="info-list__item"><span>&#22570;&#31215;&#33539;&#22260;</span><strong>6.2 km²</strong></div>
+                <div class="info-list__item"><span>&#26368;&#22823;&#36895;&#24230;</span><strong>12.8 m/s</strong></div>
+                <div class="info-list__item"><span>&#20914;&#20987;&#21147;</span><strong>42 kPa</strong></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-page-panel="assessment">
+        <div class="subpage">
+          <div class="subpage__header panel">
+            <div class="subpage__title">&#39118;&#38505;&#35780;&#20272;&#39029;</div>
+            <div class="subpage__desc">&#23545;&#22320;&#38663;&#21160;&#12289;&#22369;&#20307;&#32467;&#26500;&#19982;&#38477;&#38632;&#32822;&#21512;&#26465;&#20214;&#19979;&#30340;&#28798;&#23475;&#38142;&#36827;&#34892;&#32467;&#26524;&#35780;&#20998;&#12290;</div>
+          </div>
+          <div class="subpage-grid">
+            <article class="panel">
+              <div class="panel__title">&#39118;&#38505;&#31561;&#32423;&#30697;&#38453;</div>
+              <div class="placeholder-card">&#19968;&#32423;&#39118;&#38505;&#21306;&#12289;&#20108;&#32423;&#39118;&#38505;&#21306;&#19982;&#37325;&#28857;&#38450;&#25511;&#21306;&#22359;&#30697;&#38453;</div>
+            </article>
+            <article class="panel">
+              <div class="panel__title">&#20851;&#38190;&#25351;&#26631;</div>
+              <div class="info-list">
+                <div class="info-list__item"><span>PGA &#32452;&#21512;</span><strong>0.31 g</strong></div>
+                <div class="info-list__item"><span>&#22369;&#20307;&#21547;&#27700;&#29575;</span><strong>24%</strong></div>
+                <div class="info-list__item"><span>&#28798;&#23475;&#38142;&#21487;&#33021;&#24615;</span><strong>0.82</strong></div>
+              </div>
+            </article>
+            <article class="panel panel--wide">
+              <div class="panel__title">&#35780;&#20272;&#32467;&#35770;</div>
+              <div class="text-block">&#24403;&#22320;&#38663;&#21160;&#25391;&#24133;&#19982;&#38477;&#38632;&#22812;&#24230;&#21516;&#26102;&#36229;&#38408;&#26102;&#65292;&#24211;&#23736;&#22369;&#20307;&#21644;&#20844;&#36335;&#20999;&#22369;&#27573;&#26159;&#26368;&#20540;&#24471;&#32852;&#21160;&#30417;&#25511;&#30340;&#20004;&#31867;&#30446;&#26631;&#12290;</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-page-panel="response">
+        <div class="subpage">
+          <div class="subpage__header panel">
+            <div class="subpage__title">&#24212;&#24613;&#32852;&#21160;&#39029;</div>
+            <div class="subpage__desc">&#22260;&#32469;&#39044;&#35686;&#32467;&#26524;&#32852;&#21160;&#30417;&#27979;&#12289;&#27169;&#25311;&#21644;&#25351;&#25381;&#36164;&#28304;&#65292;&#25903;&#25345;&#24555;&#36895;&#20915;&#31574;&#12290;</div>
+          </div>
+          <div class="subpage-grid">
+            <article class="panel">
+              <div class="panel__title">&#24212;&#24613;&#27969;&#31243;</div>
+              <div class="timeline-list">
+                <div class="timeline-list__item">01. &#32858;&#21512;&#22320;&#38663;&#21160;&#24322;&#24120;&#20107;&#20214;</div>
+                <div class="timeline-list__item">02. &#33258;&#21160;&#21305;&#37197;&#39044;&#26696;</div>
+                <div class="timeline-list__item">03. &#25512;&#36865;&#30417;&#27979;&#19982;&#24033;&#26597;&#25351;&#20196;</div>
+                <div class="timeline-list__item">04. &#36755;&#20986;&#25512;&#28436;&#32467;&#26524;&#19982;&#36991;&#38505;&#24314;&#35758;</div>
+              </div>
+            </article>
+            <article class="panel">
+              <div class="panel__title">&#36164;&#28304;&#35843;&#24230;</div>
+              <div class="info-list">
+                <div class="info-list__item"><span>&#26080;&#20154;&#26426;</span><strong>6 &#26550;</strong></div>
+                <div class="info-list__item"><span>&#22320;&#38754;&#24033;&#26597;</span><strong>12 &#32452;</strong></div>
+                <div class="info-list__item"><span>&#21355;&#26143;&#35302;&#21457;</span><strong>2 &#36718;</strong></div>
+              </div>
+            </article>
+            <article class="panel panel--wide">
+              <div class="panel__title">&#32852;&#21160;&#24314;&#35758;</div>
+              <div class="text-block">&#24314;&#35758;&#23558;&#22320;&#38663;&#21160;&#39044;&#35686;&#19982; geo-hazard.com &#30417;&#27979;&#32467;&#26524;&#21516;&#27493;&#65292;&#23545;&#28798;&#23475;&#38142;&#39640;&#25935;&#21306;&#21551;&#29992;&#20108;&#27425;&#24033;&#26597;&#19982; FlowSim2D &#24555;&#36895;&#25512;&#28436;&#12290;</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-page-panel="showcase">
+        <div class="subpage">
+          <div class="subpage__header panel">
+            <div class="subpage__title">&#25104;&#26524;&#23637;&#31034;&#39029;</div>
+            <div class="subpage__desc">&#20351;&#29992;&#20320;&#25552;&#20379;&#30340; MP4 &#20316;&#20026;&#25104;&#26524;&#35270;&#39057;&#26448;&#32032;&#65292;&#29992;&#20110;&#23637;&#31034;&#25512;&#28436;&#25104;&#26524;&#21644;&#21487;&#35270;&#21270;&#32467;&#26524;&#12290;</div>
+          </div>
+          <div class="subpage-grid">
+            <article class="panel panel--wide">
+              <div class="panel__title">&#25104;&#26524;&#35270;&#39057;</div>
+              <video class="result-video" controls muted loop playsinline poster="img.png">
+                <source src="1de618eabfef4acde32dc2fea58d915d.mp4" type="video/mp4">
+              </video>
+            </article>
+            <article class="panel">
+              <div class="panel__title">&#25104;&#26524;&#35828;&#26126;</div>
+              <div class="text-block">&#21487;&#22312;&#27492;&#23637;&#31034;&#27169;&#25311;&#21160;&#30011;&#12289;&#30417;&#27979;&#22238;&#25918;&#25110;&#28798;&#23475;&#38142;&#34920;&#36798;&#35270;&#39057;&#12290;&#24403;&#21069;&#26448;&#32032;&#24050;&#25509;&#20837;&#26412;&#22320; MP4 &#25991;&#20214;&#12290;</div>
+            </article>
+            <article class="panel">
+              <div class="panel__title">&#25104;&#26524;&#32452;&#20214;</div>
+              <div class="info-list">
+                <div class="info-list__item"><span>&#35270;&#39057;&#32032;&#26448;</span><strong>MP4</strong></div>
+                <div class="info-list__item"><span>&#20027;&#39029;&#25130;&#22270;</span><strong>PNG</strong></div>
+                <div class="info-list__item"><span>&#27874;&#24418;&#26679;&#22270;</span><strong>JPG</strong></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
